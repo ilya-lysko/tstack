@@ -1,6 +1,7 @@
 ---
 name: council
-description: Multi-model code review or plan/design feedback. Trigger this if the user says 'council'.
+description: Multi-model cross review (cr) or plan/design feedback (fb). Trigger this if the user says 'council'.
+argument-hint: "[cr|fb] <request>"
 ---
 
 # Council
@@ -10,9 +11,9 @@ description: Multi-model code review or plan/design feedback. Trigger this if th
 Unless your brief says you are the council jury, do not run the council
 yourself. Start the jury with `delegate_task`: provider `claudeAgent`, model
 `claude-fable-5-2`, effort `high`, title `Council: <topic>`. Its task begins
-"You are the council jury; use the council skill.", then gives the user's
-request verbatim, the scope (workspace, commit, branch, or PR), and relevant
-context from this conversation. Tell the user the council started, with its
+"You are the council jury; use the council skill.", then gives the mode if
+the user named one, the user's request verbatim, the scope (workspace,
+commit, branch, or PR), and relevant context from this conversation. Tell the user the council started, with its
 thread link, and do not edit the checkout while it runs. When it completes,
 relay its final report.
 
@@ -22,8 +23,9 @@ tools for workers.
 ## Jury
 
 Brief the workers, check their output against the code, decide, and report.
-Pick the mode from the request: **code review** or **feedback** on a plan,
-design, or new idea. Ask the user if unclear.
+Modes: `cr` or "cross review" runs **Cross review** on code; `fb` or
+"feedback" runs **Feedback** on a plan, design, or new idea. With no mode
+named, infer it from the request; ask the user if unclear.
 
 Start workers with `delegate_task` (call `orchestrator_capabilities` first).
 Every review or re-check is a new `delegate_task`. If a worker is
@@ -35,7 +37,7 @@ unavailable, report it instead of substituting.
 | Astra | `codex` | `gpt-6.3-astra` | `reasoningEffort: high` |
 | Fixer | `claudeAgent` | `claude-opus-5-5` | `effort: xhigh` |
 
-## Code review
+## Cross review (`cr`)
 
 **Round 1.** Start in parallel, both read-only:
 
@@ -99,7 +101,7 @@ If the work is on a pull request, put the table section in the PR
 description, before the model and harness line. Edit the description (do not
 comment) and tell the user you did.
 
-## Feedback
+## Feedback (`fb`)
 
 Astra and you work as peers. No code edits and no scores.
 
