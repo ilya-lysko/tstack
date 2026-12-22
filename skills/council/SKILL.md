@@ -33,9 +33,9 @@ unavailable, report it instead of substituting.
 
 | Worker | Provider | Model | Effort |
 | --- | --- | --- | --- |
-| Opus + OCR | `claudeAgent` | `claude-opus-5-5` | `effort: xhigh` |
+| Opus + OCR | `claudeAgent` | `claude-opus-5-6` | `effort: xhigh` |
 | Astra | `codex` | `gpt-6.3-astra` | `reasoningEffort: high` |
-| Fixer | `claudeAgent` | `claude-opus-5-5` | `effort: xhigh` |
+| Fixer | `claudeAgent` | `claude-opus-5-6` | `effort: xhigh` |
 
 ## Cross review (`cr`)
 
@@ -90,7 +90,7 @@ Rounds: 2
 
 | Delegate | Round 1 | Round 2 |
 | --- | --- | --- |
-| Opus 5.5 + OCR | 7/10 | — |
+| Opus 5.6 + OCR | 7/10 | — |
 | Astra 6.3 | 8/10 | 9/10 |
 ```
 
